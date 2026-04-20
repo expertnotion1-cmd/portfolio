@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Ansar Raza — AI Automation for Med Spas & Clinics</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #2bb8a8;
+    --teal-dim: rgba(43,184,168,0.12);
+    --teal-border: rgba(43,184,168,0.25);
+    --blue: #3b82f6;
+    --bg: #07111f;
+    --bg2: #0d1b2e;
+    --bg3: #111e35;
+    --text: #e8eef8;
+    --text-dim: #8aa0bc;
+    --text-muted: #4a6280;
+    --border: rgba(255,255,255,0.07);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7,17,31,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--teal);
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal);
+    color: #07111f !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+  }
+  .nav-cta:hover { background: #25a090 !important; color: #fff !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(43,184,168,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 720px; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot {
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.12;
+    color: #f0f6ff;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--teal);
+  }
+  .hero .sub {
+    font-size: 17px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal);
+    color: #07111f;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background: #25a090; transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text-dim);
+    font-weight: 500;
+    font-size: 14px;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.12);
+    transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-metrics {
+    display: flex;
+    gap: 36px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .metric-item .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--teal);
+    display: block;
+  }
+  .metric-item .lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* SECTIONS */
+  section { padding: 96px 80px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 3.5vw, 40px);
+    color: #f0f6ff;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 540px;
+    margin-bottom: 56px;
+    line-height: 1.7;
+  }
+
+  /* PROBLEM/SOLUTION */
+  .problem-section { background: var(--bg2); }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .pain-card {
+    background: rgba(220,60,60,0.06);
+    border: 1px solid rgba(220,60,60,0.18);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .pain-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #e87070;
+    margin-bottom: 20px;
+  }
+  .pain-card ul { list-style: none; }
+  .pain-card ul li {
+    font-size: 14.5px;
+    color: #c9a0a0;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(220,60,60,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .pain-card ul li:last-child { border-bottom: none; }
+  .pain-card ul li::before { content: "✗"; color: #e87070; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .fix-card {
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+  .fix-card h3 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 20px;
+  }
+  .fix-card ul { list-style: none; }
+  .fix-card ul li {
+    font-size: 14.5px;
+    color: #90c8c0;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(43,184,168,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .fix-card ul li:last-child { border-bottom: none; }
+  .fix-card ul li::before { content: "✓"; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .service-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .service-card:hover { border-color: var(--teal-border); transform: translateY(-4px); }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+  .service-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #e0ecff;
+    margin-bottom: 10px;
+  }
+  .service-card p {
+    font-size: 13.5px;
+    color: var(--text-dim);
+    line-height: 1.65;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--teal);
+    background: var(--teal-dim);
+    border: 1px solid var(--teal-border);
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  /* PROCESS */
+  .process-section { background: var(--bg2); }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--teal-border) 20%, var(--teal-border) 80%, transparent);
+  }
+  .step {
+    text-align: center;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .step-num {
+    width: 64px; height: 64px;
+    background: var(--bg);
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--teal);
+    margin: 0 auto 20px;
+  }
+  .step h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0ecff;
+    margin-bottom: 8px;
+  }
+  .step p {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.6;
+  }
+
+  /* CASE STUDY */
+  .case-card {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .case-top {
+    background: linear-gradient(120deg, rgba(43,184,168,0.1), rgba(59,130,246,0.08));
+    border-bottom: 1px solid var(--border);
+    padding: 32px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .case-top h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: #f0f6ff;
+    margin-bottom: 6px;
+  }
+  .case-top .client-type {
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+  .case-results {
+    display: flex;
+    gap: 24px;
+  }
+  .case-result-item { text-align: right; }
+  .case-result-item .r-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--teal);
+    display: block;
+  }
+  .case-result-item .r-lbl {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .case-body {
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .case-col h4 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .case-col ul { list-style: none; }
+  .case-col ul li {
+    font-size: 14px;
+    color: var(--text-dim);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .case-col ul li:last-child { border-bottom: none; }
+  .case-col ul li span.dot { width: 5px; height: 5px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+
+  /* TECH STACK */
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .tech-pill {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .tech-pill:hover { border-color: var(--teal-border); color: var(--teal); }
+  .tech-pill .t-icon { font-size: 16px; }
+
+  /* TESTIMONIAL */
+  .testimonial-section { background: var(--bg2); }
+  .testimonial-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+  }
+  .testimonial-box blockquote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: #d8e8ff;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+  .testimonial-box .cite {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .testimonial-box .cite strong {
+    color: var(--text-dim);
+    font-weight: 500;
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center;
+    padding: 96px 40px;
+  }
+  .cta-section .section-title { margin-bottom: 12px; }
+  .cta-section p {
+    font-size: 16px;
+    color: var(--text-dim);
+    max-width: 480px;
+    margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer .foot-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 16px;
+    color: var(--teal);
+  }
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  footer a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-left: 18px;
+  }
+  footer a:hover { color: var(--teal); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 64px 24px; }
+    .two-col, .services-grid, .process-steps { grid-template-columns: 1fr; }
+    .process-steps::before { display: none; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-top { flex-direction: column; }
+    .case-results { flex-direction: row; justify-content: flex-start; }
+    footer { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Ansar Raza</div>
+  <div class="nav-links">
+    <a href="#problem">The Problem</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#case-study">Results</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      AI Automation Specialist — Med Spas & Aesthetic Clinics
+    </div>
+    <h1>
+      Stop Losing Clients to<br>
+      <em>Slow Follow-Up.</em>
+    </h1>
+    <p class="sub">
+      I build AI-powered automation systems on Make.com that capture every lead, follow up instantly, and fill your booking calendar — so your team focuses on clients, not chasing them.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Book a Free Strategy Call</a>
+      <a href="#case-study" class="btn-secondary">See Real Results →</a>
+    </div>
+    <div class="hero-metrics">
+      <div class="metric-item">
+        <span class="num">&lt;90s</span>
+        <div class="lbl">Lead response time</div>
+      </div>
+      <div class="metric-item">
+        <span class="num">3×</span>
+        <div class="lbl">Booking conversion rate</div>
+      </div>
+      <div class="metric-item">
+        <span class="num">24/7</span>
+        <div class="lbl">Automated follow-up</div>
+      </div>
+      <div class="metric-item">
+        <span class="num">0</span>
+        <div class="lbl">Leads lost to slow replies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM/SOLUTION -->
+<section class="problem-section" id="problem">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">The Real Problem</div>
+    <h2 class="section-title">Your clinic is leaking revenue every single day</h2>
+    <p class="section-sub">Most aesthetic clinics have great treatments and talented staff. What they're missing is a system that captures and converts leads automatically.</p>
+    <div class="two-col">
+      <div class="pain-card">
+        <h3>Without Automation</h3>
+        <ul>
+          <li>Leads DM after hours — nobody replies until morning</li>
+          <li>Front desk manually chases follow-ups between appointments</li>
+          <li>No-shows with zero reminder sequence in place</li>
+          <li>Potential clients book competitors within 5 minutes</li>
+          <li>Revenue lost that will never show up in your reports</li>
+        </ul>
+      </div>
+      <div class="fix-card">
+        <h3>With My Automation System</h3>
+        <ul>
+          <li>Every lead gets an instant, personalised AI reply — any time, any day</li>
+          <li>Your CRM auto-qualifies, tags, and routes enquiries</li>
+          <li>Appointment reminders fire automatically via WhatsApp & email</li>
+          <li>Re-engagement flows bring dormant clients back</li>
+          <li>You see every lead, every stage, every conversion in one dashboard</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">What I Build</div>
+    <h2 class="section-title">Automation Systems for Aesthetic Clinics</h2>
+    <p class="section-sub">Every system is custom-built for your clinic's workflow, tools, and team — no generic templates.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Instant Lead Response</h3>
+        <p>AI-driven auto-replies to DMs, form fills, and ad leads — responding in under 90 seconds, 24/7, with your clinic's tone and voice.</p>
+        <span class="service-tag">Make.com · OpenAI · WhatsApp</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🗂️</div>
+        <h3>CRM Automation & Tagging</h3>
+        <p>Leads are automatically scored, tagged, and moved through your pipeline based on their actions — so your team knows exactly who to call first.</p>
+        <span class="service-tag">HubSpot · GoHighLevel · Airtable</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📅</div>
+        <h3>Booking & Reminder Sequences</h3>
+        <p>Multi-step reminder flows via email and WhatsApp that dramatically cut no-shows and drive rescheduling automatically.</p>
+        <span class="service-tag">Calendly · Acuity · Cliniko</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔁</div>
+        <h3>Client Re-Engagement Flows</h3>
+        <p>Dormant client lists turned into repeat bookings through personalised, timed automation sequences — without lifting a finger.</p>
+        <span class="service-tag">Email · SMS · WhatsApp</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Lead Tracking Dashboard</h3>
+        <p>A real-time overview of every lead, status, and conversion in one clean view — so nothing falls through the cracks, ever.</p>
+        <span class="service-tag">Airtable · Notion · Make.com</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧩</div>
+        <h3>Full Workflow Integration</h3>
+        <p>I audit your existing tools and build the automation layer that connects them — so your tech stack finally works as one seamless system.</p>
+        <span class="service-tag">Zapier · Make.com · APIs</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-section" id="process">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From chaos to fully automated in 2 weeks</h2>
+    <p class="section-sub">A clear, proven process with zero disruption to your clinic's daily operations.</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Discovery Call</h4>
+        <p>We map your current lead flow, tools, and the biggest revenue leaks in your booking process.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Custom Blueprint</h4>
+        <p>I design a Make.com automation architecture tailored to your clinic's exact workflow and CRM.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Build & Test</h4>
+        <p>Full system build, tested against real scenarios before going live — no surprises, no downtime.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Launch & Support</h4>
+        <p>We go live, I monitor performance for 30 days, and train your team on the new system.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section id="case-study">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Real Results</div>
+    <h2 class="section-title">What automation actually delivers</h2>
+    <p class="section-sub">A typical outcome for a med spa after implementing a full lead capture and follow-up system.</p>
+    <div class="case-card">
+      <div class="case-top">
+        <div>
+          <h3>Multi-Location Aesthetic Clinic</h3>
+          <div class="client-type">Med Spa · 3 Locations · High-volume inbound leads</div>
+        </div>
+        <div class="case-results">
+          <div class="case-result-item">
+            <span class="r-num">+68%</span>
+            <div class="r-lbl">Booking Rate</div>
+          </div>
+          <div class="case-result-item">
+            <span class="r-num">-72%</span>
+            <div class="r-lbl">No-Shows</div>
+          </div>
+          <div class="case-result-item">
+            <span class="r-num">90s</span>
+            <div class="r-lbl">Response Time</div>
+          </div>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h4>The Challenges Before</h4>
+          <ul>
+            <li><span class="dot"></span>Leads from Facebook ads not followed up for 2–3 days</li>
+            <li><span class="dot"></span>Front desk spending 3hrs/day on manual follow-up calls</li>
+            <li><span class="dot"></span>No-show rate at 28% with no reminder sequence</li>
+            <li><span class="dot"></span>CRM had 400+ uncontacted leads sitting idle</li>
+          </ul>
+        </div>
+        <div class="case-col">
+          <h4>What Was Built & Deployed</h4>
+          <ul>
+            <li><span class="dot"></span>Make.com flow: instant WhatsApp + email reply on every ad lead</li>
+            <li><span class="dot"></span>GoHighLevel CRM pipeline with auto-tagging and routing</li>
+            <li><span class="dot"></span>3-touch reminder sequence: 48hr, 24hr, 2hr before appointment</li>
+            <li><span class="dot"></span>Re-engagement campaign for the 400 dormant leads</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="background:var(--bg2); padding:64px 80px;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">Tools & Platforms</div>
+    <h2 class="section-title" style="margin-bottom:36px;">My tech stack</h2>
+    <div class="tech-row">
+      <div class="tech-pill"><span class="t-icon">⚙️</span> Make.com (Integromat)</div>
+      <div class="tech-pill"><span class="t-icon">🤖</span> OpenAI / ChatGPT API</div>
+      <div class="tech-pill"><span class="t-icon">📱</span> WhatsApp Business API</div>
+      <div class="tech-pill"><span class="t-icon">📋</span> GoHighLevel CRM</div>
+      <div class="tech-pill"><span class="t-icon">🧩</span> HubSpot</div>
+      <div class="tech-pill"><span class="t-icon">📅</span> Calendly / Acuity</div>
+      <div class="tech-pill"><span class="t-icon">📊</span> Airtable</div>
+      <div class="tech-pill"><span class="t-icon">📧</span> Mailchimp / ActiveCampaign</div>
+      <div class="tech-pill"><span class="t-icon">🏥</span> Cliniko</div>
+      <div class="tech-pill"><span class="t-icon">🔗</span> Zapier</div>
+      <div class="tech-pill"><span class="t-icon">💬</span> Twilio SMS</div>
+      <div class="tech-pill"><span class="t-icon">📁</span> Google Workspace</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label" style="text-align:center;">Client Feedback</div>
+    <h2 class="section-title" style="text-align:center;margin-bottom:48px;">What clinic owners say</h2>
+    <div class="testimonial-box">
+      <blockquote>"We went from chasing leads manually to having the whole system run itself. Our booking rate jumped within the first two weeks and the team finally has time to focus on clients."</blockquote>
+      <div class="cite"><strong>Clinic Director</strong> · Aesthetic Med Spa, UK</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Let's Talk</div>
+  <h2 class="section-title">Ready to stop losing leads?</h2>
+  <p>Book a free 30-minute strategy call. I'll audit your current lead flow and show you exactly where you're leaking revenue — and how to fix it.</p>
+  <div class="cta-btns">
+    <a href="https://www.linkedin.com/in/muhammad-ansar-raza/" class="btn-primary" target="_blank">Book a Free Strategy Call</a>
+    <a href="https://www.linkedin.com/in/muhammad-ansar-raza/" class="btn-secondary" target="_blank">Connect on LinkedIn →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-name">Muhammad Ansar Raza</div>
+  <p>AI Automation for Med Spas & Aesthetic Clinics · Make.com · CRM</p>
+  <div>
+    <a href="https://www.linkedin.com/in/muhammad-ansar-raza/" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
